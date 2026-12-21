@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UV Connect — Ultra Voucher Intranet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            uv: {
+              dark: '#055C2B',
+              green: '#129A47',
+              canvas: '#F4FAF6',
+              mint: '#E8F7EE',
+              border: '#CBEED8',
+              gold: '#D9A01E',
+              goldSoft: '#FEF7E6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F4FAF6;
+      color: #0F2418;
+    }
+    .uv-gradient {
+      background: linear-gradient(135deg, #055C2B 0%, #129A47 100%);
+    }
+    .uv-card {
+      background: #FFFFFF;
+      border: 1px solid #CBEED8;
+      box-shadow: 0 2px 10px -2px rgba(5, 92, 43, 0.05), 0 1px 3px rgba(5, 92, 43, 0.03);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F4FAF6; }
+    ::-webkit-scrollbar-thumb { background: #B8DFC6; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #129A47; }
+    .fade-in { animation: fadeIn 0.2s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- ROOT FULL-WIDTH DESKTOP SHELL -->
+  <div id="app" class="flex w-full h-screen overflow-hidden bg-[#F4FAF6]">
+
+    <!-- 1. SLIM DARK GREEN ICON RAIL -->
+    <aside class="w-16 shrink-0 bg-[#055C2B] h-full flex flex-col items-center py-4 gap-3 z-20 shadow-md">
+      <!-- Brand Mark -->
+      <button onclick="navigate('home')" title="UV Connect Home" class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm mb-3 hover:scale-105 transition shrink-0">
+        <svg viewBox="0 0 36 36" class="w-6 h-6 text-[#055C2B]" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 10v10a8 8 0 0 0 16 0V10" />
+        </svg>
+      </button>
+
+      <!-- Rail Navigation Icons -->
+      <div class="flex-1 flex flex-col items-center gap-2 w-full px-2">
+        <button onclick="navigate('home')" data-rail="home" title="Home" class="rail-btn w-11 h-11 rounded-xl flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+        </button>
+        <button onclick="navigate('news')" data-rail="news" title="News and updates" class="rail-btn w-11 h-11 rounded-xl flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/></svg>
+        </button>
+        <button onclick="navigate('tasks')" data-rail="tasks" title="Work and tasks" class="rail-btn w-11 h-11 rounded-xl flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="m9 12 2 2 4-4"/></svg>
+        </button>
+        <button onclick="navigate('feed')" data-rail="feed" title="Feed and social" class="rail-btn w-11 h-11 rounded-xl flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button onclick="navigate('recognition')" data-rail="recognition" title="Recognition and rewards" class="rail-btn w-11 h-11 rounded-xl flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        </button>
+        <button onclick="navigate('rooms')" data-rail="rooms" title="Meeting Rooms" class="rail-btn w-11 h-11 rounded-xl flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/></svg>
+        </button>
+        <button onclick="navigate('attendance')" data-rail="attendance" title="Absensi (Google SSO)" class="rail-btn w-11 h-11 rounded-xl flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 2. COLLAPSIBLE WHITE SECONDARY SIDEBAR -->
+    <nav id="sidePanel" class="w-64 shrink-0 bg-white border-r border-[#CBEED8] h-full flex flex-col transition-all duration-200 overflow-y-auto z-10">
+      <div class="px-5 py-4 border-b border-[#CBEED8] flex items-center justify-between shrink-0 h-16">
+        <div class="min-w-0">
+          <h1 class="text-base font-extrabold text-[#055C2B] tracking-tight leading-none whitespace-nowrap">UV Connect</h1>
+          <p class="text-[11px] text-slate-500 font-medium mt-1 whitespace-nowrap">Ultra Voucher Intranet</p>
+        </div>
+        <button onclick="toggleSidePanel()" title="Hide side panel" class="p-1.5 rounded-lg text-slate-500 hover:bg-[#E8F7EE] hover:text-[#055C2B] transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        <div class="space-y-0.5" id="sidebarLinks">
+          <button onclick="navigate('home')" data-nav="home" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Home</span>
+          </button>
+          <button onclick="navigate('news')" data-nav="news" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
+            <span>News and updates</span>
+          </button>
+          <button onclick="navigate('tasks')" data-nav="tasks" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Work and tasks</span>
+          </button>
+          <button onclick="navigate('feed')" data-nav="feed" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Feed and social</span>
+          </button>
+          <button onclick="navigate('payroll')" data-nav="payroll" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+            <span>Payroll and benefits</span>
+          </button>
+
+          <div class="my-2.5 border-t border-[#CBEED8]/70"></div>
+
+          <button onclick="navigate('mustreads')" data-nav="mustreads" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Must reads</span>
+            </span>
+            <span id="mustReadBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#FEF7E6] text-[#D9A01E]">3</span>
+          </button>
+          <button onclick="navigate('recognition')" data-nav="recognition" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span>Recognition and rewards</span>
+          </button>
+          <button onclick="navigate('events')" data-nav="events" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <span>Events</span>
+          </button>
+          <button onclick="navigate('rooms')" data-nav="rooms" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/></svg>
+            <span>Meeting Rooms</span>
+          </button>
+          <button onclick="navigate('attendance')" data-nav="attendance" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Absensi (SSO)</span>
+          </button>
+          <button onclick="navigate('newsletters')" data-nav="newsletters" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Newsletters</span>
+          </button>
+          <button onclick="navigate('surveys')" data-nav="surveys" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+            <span>Surveys</span>
+          </button>
+        </div>
+
+        <!-- Useful Links -->
+        <div>
+          <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Useful links</div>
+          <div class="space-y-1">
+            <button onclick="showToast('Membuka UVIT Dashboard (SSO Terintegrasi)')" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-[#F4FAF6] hover:text-[#055C2B] transition">
+              <span class="w-5 h-5 rounded-md bg-[#E8F7EE] text-[#055C2B] flex items-center justify-center font-bold text-[10px]">UV</span> UVIT Dashboard
+            </button>
+            <button onclick="showToast('Membuka Confluence SOP & Tech Docs')" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-[#F4FAF6] hover:text-[#055C2B] transition">
+              <span class="w-5 h-5 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-[10px]">CF</span> Confluence SOP
+            </button>
+            <button onclick="showToast('Membuka ISO/IEC 27001:2022 Portal (93/95 Accepted)')" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-[#F4FAF6] hover:text-[#055C2B] transition">
+              <span class="w-5 h-5 rounded-md bg-[#E8F7EE] text-[#129A47] flex items-center justify-center font-bold text-[10px]">IS</span> ISO 27001 Portal
+            </button>
+            <button onclick="navigate('payroll')" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-[#F4FAF6] hover:text-[#055C2B] transition">
+              <span class="w-5 h-5 rounded-md bg-[#FEF7E6] text-[#D9A01E] flex items-center justify-center font-bold text-[10px]">HR</span> Human Resources
+            </button>
+          </div>
+        </div>
+
+        <!-- Recently Visited -->
+        <div>
+          <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Recently visited</div>
+          <div class="space-y-1">
+            <button onclick="navigate('news')" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-[#F4FAF6] hover:text-[#055C2B] transition">
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-[#055C2B] flex items-center justify-center font-bold text-[10px]">TD</span> Technology Division
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 3. RIGHT MAIN WORKSPACE WRAPPER -->
+    <div class="flex-1 min-w-0 h-full flex flex-col overflow-hidden bg-[#F4FAF6]">
+      <!-- Clean Single-Row Top Header Bar -->
+      <header class="h-16 shrink-0 w-full bg-white border-b border-[#CBEED8] px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleSidePanel()" id="headerMenuBtn" title="Toggle Side Panel" class="p-2 rounded-xl border border-[#CBEED8] text-[#055C2B] hover:bg-[#E8F7EE] transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <img
+            src="https://placehold.co/80x80/055C2B/FFFFFF?text=UV"
+            alt="Team Ultra Voucher"
+            class="w-9 h-9 rounded-full object-cover border-2 border-[#CBEED8] shrink-0"
+          />
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-slate-900 truncate leading-tight">Good morning, Team Ultra Voucher!</h2>
+            <p class="text-[11px] text-slate-500 truncate mt-0.5">
+              You have <span id="headerUnreadText" class="font-bold text-[#D9A01E]">3 unread notifications</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F4FAF6] border border-[#CBEED8] text-xs font-semibold text-slate-700 whitespace-nowrap">
+            <span>☀️</span>
+            <span>31°C · Cerah Berawan</span>
+          </div>
+
+          <button onclick="openSsoModal()" id="ssoHeaderBtn" class="px-3 py-1.5 rounded-xl bg-white border border-[#CBEED8] hover:bg-[#E8F7EE] text-[#055C2B] text-xs font-bold flex items-center gap-2 transition whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+            <span id="ssoHeaderLabel">Sign in Google SSO</span>
+          </button>
+
+          <button onclick="toggleAdminView()" class="uv-gradient text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm hover:opacity-95 transition flex items-center gap-1.5 whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span id="adminSwitchLabel">Super Admin</span>
+          </button>
+
+          <button onclick="navigate('mustreads')" title="Notifications" class="relative p-2 rounded-xl text-slate-600 hover:bg-[#E8F7EE] hover:text-[#055C2B] transition shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span id="bellDot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#D9A01E] ring-2 ring-white"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Main Content Area -->
+      <main id="mainContent" class="flex-1 min-w-0 w-full overflow-y-auto p-6">
+        <div id="viewContainer" class="max-w-7xl mx-auto w-full space-y-6 fade-in"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: ARTICLE / NEWSLETTER READER -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" onclick="if(event.target===this) closeReaderModal()">
+    <div class="bg-white rounded-2xl w-full max-w-2xl border border-[#CBEED8] shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="uv-gradient px-6 py-4 text-white flex items-center justify-between shrink-0">
+        <div>
+          <span id="modalCategory" class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Category</span>
+          <h3 id="modalTitle" class="font-extrabold text-base sm:text-lg mt-1 leading-snug">Title</h3>
+        </div>
+        <button onclick="closeReaderModal()" class="text-white/80 hover:text-white p-1">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div id="modalMeta" class="text-xs text-slate-500 font-medium border-b border-[#CBEED8] pb-3"></div>
+        <div id="modalBody" class="text-sm text-slate-700 leading-relaxed space-y-3"></div>
+      </div>
+      <div class="px-6 py-3 bg-[#F4FAF6] border-t border-[#CBEED8] flex justify-end shrink-0">
+        <button onclick="closeReaderModal()" class="px-4 py-2 rounded-xl uv-gradient text-white text-xs font-bold">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMAGE LIGHTBOX & PDF VIEWER -->
+  <div id="mediaModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeMediaModal()">
+    <div class="bg-white rounded-2xl w-full max-w-4xl border border-[#CBEED8] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="uv-gradient px-5 py-3.5 text-white flex items-center justify-between gap-3 shrink-0">
+        <h3 id="mediaModalTitle" class="font-bold text-sm truncate">Attachment Preview</h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="mediaModalDownload" href="#" download class="px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition">Download</a>
+          <button onclick="closeMediaModal()" class="p-1 text-white/80 hover:text-white">✕</button>
+        </div>
+      </div>
+      <div id="mediaModalBody" class="flex-1 overflow-auto bg-slate-100 flex items-center justify-center p-4 min-h-[320px]"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: BOOK MEETING ROOM -->
+  <div id="bookingModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" onclick="if(event.target===this) closeBookingModal()">
+    <div class="bg-white rounded-2xl w-full max-w-md border border-[#CBEED8] shadow-2xl overflow-hidden">
+      <div class="uv-gradient px-5 py-4 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">Room Reservation</span>
+          <h3 id="bookingModalRoomName" class="font-extrabold text-base mt-1">Meeting Room</h3>
+        </div>
+        <button onclick="closeBookingModal()" class="text-white/80 hover:text-white p-1">✕</button>
+      </div>
+      <form id="bookingForm" onsubmit="submitRoomBooking(event)" class="p-5 space-y-3.5 text-xs">
+        <input type="hidden" id="bookingRoomId" />
+        <div id="bookingModalMeta" class="p-3 rounded-xl bg-[#F4FAF6] border border-[#CBEED8] text-slate-600"></div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Tanggal Meeting *</label>
+          <input id="bookingDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4FAF6] border border-[#CBEED8] focus:outline-none focus:border-[#129A47]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Jam Mulai *</label>
+            <input id="bookingStart" type="time" required value="09:00" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4FAF6] border border-[#CBEED8] focus:outline-none focus:border-[#129A47]" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Jam Selesai *</label>
+            <input id="bookingEnd" type="time" required value="10:00" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4FAF6] border border-[#CBEED8] focus:outline-none focus:border-[#129A47]" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Judul Meeting *</label>
+          <input id="bookingTitle" type="text" required placeholder="Contoh: Sprint Planning Q3" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4FAF6] border border-[#CBEED8] focus:outline-none focus:border-[#129A47]" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Organizer / Pemesan *</label>
+          <input id="bookingOrganizer" type="text" required placeholder="Contoh: Zaki Pratama" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F4FAF6] border border-[#CBEED8] focus:outline-none focus:border-[#129A47]" />
+        </div>
+        <div id="bookingError" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 font-semibold"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBookingModal()" class="px-4 py-2 rounded-xl border border-[#CBEED8] text-slate-600 font-bold hover:bg-slate-50">Batal</button>
+          <button type="submit" class="uv-gradient text-white px-5 py-2 rounded-xl font-bold shadow-sm hover:opacity-95">Konfirmasi Reservasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[80] transform translate-y-20 opacity-0 transition-all duration-300 bg-[#055C2B] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl max-w-sm">
+    <span id="toastMsg">Notification</span>
+  </div>
+
+  <!-- MODAL: GOOGLE SSO LOGIN -->
+  <div id="ssoModal" class="fixed inset-0 z-[76] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" onclick="if(event.target===this) closeSsoModal()">
+    <div class="bg-white rounded-2xl w-full max-w-md border border-[#CBEED8] shadow-2xl overflow-hidden">
+      <div class="uv-gradient px-5 py-4 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">Google Workspace SSO</span>
+          <h3 class="font-extrabold text-base mt-1">Pilih Akun Pegawai (@ultravoucher.co.id)</h3>
+        </div>
+        <button onclick="closeSsoModal()" class="text-white/80 hover:text-white p-1">✕</button>
+      </div>
+      <div class="p-5 space-y-2.5">
+        <p class="text-xs text-slate-500 mb-3">Login menggunakan akun Google Workspace perusahaan untuk melakukan absensi (Clock In / Clock Out).</p>
+        <div id="ssoAccountList" class="space-y-2"></div>
+        <div id="ssoLogoutWrap" class="pt-3 border-t border-[#CBEED8] hidden">
+          <button onclick="logoutSso()" class="w-full py-2 rounded-xl border border-red-200 text-red-600 text-xs font-bold hover:bg-red-50 transition">Sign out dari Google SSO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'uv_intranet_state_v2';
+    const PANEL_STORAGE_KEY = 'uv_intranet_sidepanel_collapsed';
+
+    let currentView = 'home';
+    let adminTab = 'dashboard';
+    let feedFilterCategory = 'all';
+    let feedSearchQuery = '';
+    let taskFilterStatus = 'all';
+    let pendingAttachments = { home: [], social: [], admin: [] };
+
+    const DEFAULT_STATE = {
+      pinnedAlert: 'ISO/IEC 27001:2022 — 93 dari 95 dokumen kontrol telah diterima (97%). Internal Audit berjalan sesuai jadwal.',
+      news: [
+        {
+          id: 1,
+          title: 'Q2 2026 Engineering Excellence: 0 P0 Incident & 99.57% Availability',
+          category: 'Executive Corner',
+          author: 'Ogy & Indra',
+          date: 'June 2026',
+          readTime: '4 min read',
+          status: 'published',
+          featured: true,
+          image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
+          summary: 'Sepanjang April–Juni 2026, seluruh layanan kritikal mencatat 0 P0 Incident, waktu respons rata-rata 229ms (target ≤ 600ms), dan 0 transaksi slow query.',
+          content: 'Sepanjang April–Juni 2026, tim Engineering & IT Operations berhasil menjaga 0 P0 Incident dengan rata-rata system availability 99.57% dan response time 229ms.'
+        },
+        {
+          id: 2,
+          title: 'Efisiensi Biaya Cloud Juni Mencapai 80.33% dari Budget Cap',
+          category: 'Infrastructure & Security',
+          author: 'Indra, Zaki & Ogy',
+          date: 'June 2026',
+          readTime: '3 min read',
+          status: 'published',
+          featured: true,
+          image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80',
+          summary: 'Optimalisasi resource Alibaba Cloud, Huawei Cloud, dan GCP BigQuery menjaga pengeluaran infrastruktur jauh di bawah batas 95% sekaligus 0 critical vulnerabilities.',
+          content: 'Pengeluaran infrastruktur bulan Juni turun menjadi 80.33% dari budget cap Rp 264.920.000 dengan realisasi Rp 212.813.568.'
+        }
+      ],
+      mustReads: [
+        { id: 101, title: 'SOP Deployment & Penggunaan Data Production v2.4', owner: 'IT Governance', due: '30 Jun 2026', acknowledged: false, summary: 'Seluruh engineer wajib mengikuti prosedur masking data sensitif dan approval berlapis.' },
+        { id: 102, title: 'Kebijakan Keamanan Guest Checkout & Tokenized Voucher Link', owner: 'Security Team', due: '15 Jul 2026', acknowledged: true, summary: 'Wajib menerapkan Invisible CAPTCHA, rate limiting IP/email, dan idempotency key.' },
+        { id: 103, title: 'Panduan Internal Audit ISO/IEC 27001:2022', owner: 'Compliance', due: '19 Jun 2026', acknowledged: false, summary: '93/95 dokumen kontrol telah diterima. Pastikan seluruh bukti audit departemen siap.' }
+      ],
+      tasks: [
+        { id: 1, title: 'Review laporan AERIS & perampingan query BigQuery', source: 'Jira', status: 'In Progress', done: false },
+        { id: 2, title: 'Follow-up optimasi WebSocket notifikasi Merchant API', source: 'UVIT', status: 'To Do', done: false },
+        { id: 3, title: 'Verifikasi final 2 dokumen sisa ISO/IEC 27001:2022', source: 'Compliance', status: 'Done', done: true }
+      ],
+      feed: [
+        {
+          id: 1,
+          author: 'Zaki Pratama',
+          role: 'Engineering Lead',
+          category: 'Recognition',
+          avatar: 'https://placehold.co/80x80/055C2B/FFFFFF?text=ZP',
+          time: '2 jam lalu',
+          text: 'Apresiasi besar untuk tim IT Support & Infra (Indra, Ogy, Argyan) yang menjaga SLA tiket 100% dan 0 critical vulnerability sepanjang Q2 2026!',
+          attachments: [],
+          cheers: 18,
+          cheered: false,
+          reactions: { '❤️': 5, '🔥': 3, '👏': 8 },
+          userReactions: [],
+          comments: []
+        }
+      ],
+      recognitions: [
+        { id: 1, recipients: 'Indra, Zaki, Ogy & Argyan', values: ['Reliability', 'Security'], message: 'Terima kasih atas pencapaian 100% SLA tiket, 0 slow query, dan 0 critical vulnerability sepanjang Q2 2026!', sender: 'Technology Leadership', cheers: 24 }
+      ],
+      events: [
+        { id: 1, title: 'Technical Sharing Session: Idempotency & Database Locking', date: '28 Jun 2026 · 14:00 WIB', location: 'Ruang Garuda Lt. 5 / Google Meet', rsvp: true },
+        { id: 2, title: 'Townhall Ultra Voucher Q2 2026 Review', date: '05 Jul 2026 · 10:00 WIB', location: 'Main Auditorium & Livestream', rsvp: false }
+      ],
+      newsletters: [
+        { id: 1, date: 'June 2026', title: 'UV Engineering Monthly — Q2 Highlights', summary: 'Ringkasan pencapaian 0 P0 Incident, efisiensi cloud 80.33%, dan roadmap Q3–Q4 2026.', body: 'Fokus kuartal berikutnya meliputi Scratch & Win, CleverTap Integration, VERIHUBS (Dukcapil), serta Registration Revamp.' }
+      ],
+      survey: {
+        question: 'Topik Technical Sharing Session bulan depan yang paling dibutuhkan?',
+        options: [
+          { label: 'Optimasi Query BigQuery & Indexing', votes: 14 },
+          { label: 'Security Guest Checkout & Anti-Fraud', votes: 21 },
+          { label: 'AI Delivery Harness Workflow', votes: 9 }
+        ],
+        voted: false
+      },
+      users: [
+        { id: 1, name: 'Indra Wijaya', dept: 'Infra & IT Ops', role: 'Super Admin', email: 'indra@ultravoucher.co.id' },
+        { id: 2, name: 'Zaki Pratama', dept: 'Backend & Platform', role: 'Site Manager', email: 'zaki@ultravoucher.co.id' },
+        { id: 3, name: 'Ogy Saputra', dept: 'Database & Security', role: 'Site Manager', email: 'ogy@ultravoucher.co.id' },
+        { id: 4, name: 'Argyan Putra', dept: 'Cybersecurity', role: 'Content Creator', email: 'argyan@ultravoucher.co.id' }
+      ],
+      security: { mfaEnforced: true, ssoGoogle: true, maskLogs: true },
+      auditLogs: [
+        { time: '2026-12-21 14:15', actor: 'Indra Wijaya', action: 'Published Q2 2026 Engineering Excellence Hero News' }
+      ],
+      rooms: [
+        { id: 1, name: 'Ruang Garuda Lt. 5', location: 'Jakarta HQ · Lantai 5', capacity: 12, facilities: ['TV Display', 'Whiteboard', 'Video Conf', 'AC'], status: 'Available' },
+        { id: 2, name: 'Ruang Nusantara Lt. 5', location: 'Jakarta HQ · Lantai 5', capacity: 8, facilities: ['TV Display', 'Whiteboard', 'AC'], status: 'Available' },
+        { id: 3, name: 'Ruang Fokus Lt. 4', location: 'Jakarta HQ · Lantai 4', capacity: 4, facilities: ['Monitor', 'AC'], status: 'Available' }
+      ],
+      reservations: [
+        { id: 1, roomId: 1, roomName: 'Ruang Garuda Lt. 5', date: new Date().toISOString().slice(0, 10), startTime: '14:00', endTime: '15:00', title: 'Engineering Sync Q4 2026', organizer: 'Zaki Pratama' }
+      ],
+      currentUser: null,
+      attendance: []
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return Object.assign({}, DEFAULT_STATE, JSON.parse(saved));
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    let state = loadState();
+
+    function saveState(logAction) {
+      if (logAction) {
+        const ts = new Date().toISOString().slice(0, 16).replace('T', ' ');
+        state.auditLogs.unshift({ time: ts, actor: state.currentUser ? state.currentUser.name : 'Super Admin', action: logAction });
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateBadges();
+      renderView();
+    }
+
+    function updateBadges() {
+      const pending = (state.mustReads || []).filter(m => !m.acknowledged).length;
+      const badge = document.getElementById('mustReadBadge');
+      if (badge) badge.textContent = pending;
+      const hdr = document.getElementById('headerUnreadText');
+      if (hdr) hdr.textContent = `${pending} unread notifications`;
+      const dot = document.getElementById('bellDot');
+      if (dot) dot.classList.toggle('hidden', pending === 0);
+    }
+
+    function applySidePanelState() {
+      const collapsed = localStorage.getItem(PANEL_STORAGE_KEY) === 'true';
+      const panel = document.getElementById('sidePanel');
+      if (!panel) return;
+      panel.classList.toggle('w-0', collapsed);
+      panel.classList.toggle('border-r-0', collapsed);
+      panel.classList.toggle('w-64', !collapsed);
+      panel.classList.toggle('border-r', !collapsed);
+    }
+
+    function toggleSidePanel() {
+      const collapsed = localStorage.getItem(PANEL_STORAGE_KEY) === 'true';
+      localStorage.setItem(PANEL_STORAGE_KEY, (!collapsed).toString());
+      applySidePanelState();
+    }
+
+    function toggleAdminView() {
+      if (currentView === 'admin') {
+        navigate('home');
+      } else {
+        navigate('admin');
+      }
+    }
+
+    function navigate(view) {
+      currentView = view;
+      const lbl = document.getElementById('adminSwitchLabel');
+      if (lbl) lbl.textContent = view === 'admin' ? 'Back to Home' : 'Super Admin';
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle('bg-[#E8F7EE]', active);
+        btn.classList.toggle('text-[#055C2B]', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-slate-600', !active);
+      });
+      document.querySelectorAll('.rail-btn').forEach(btn => {
+        const active = btn.dataset.rail === view;
+        btn.classList.toggle('bg-[#129A47]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-white/70', !active);
+      });
+      renderView();
+    }
+
+    function renderAttachmentsHTML(list) {
+      if (!list || !list.length) return '';
+      const imgs = list.filter(a => a.type === 'image');
+      const pdfs = list.filter(a => a.type === 'pdf');
+      let out = '<div class="space-y-2.5 pt-2">';
+      if (imgs.length) {
+        out += `<div class="grid ${imgs.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+          ${imgs.map(i => `
+            <div onclick="openMedia('${i.id}','image')" class="rounded-xl overflow-hidden border border-[#CBEED8] cursor-zoom-in bg-[#F4FAF6]">
+              <img src="${i.dataUrl}" alt="${i.name}" class="w-full max-h-72 object-cover hover:scale-[1.02] transition" />
+            </div>
+          `).join('')}
+        </div>`;
+      }
+      if (pdfs.length) {
+        out += pdfs.map(p => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#F4FAF6] border border-[#CBEED8]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="px-2 py-1 rounded-lg bg-red-50 text-red-600 font-extrabold text-[10px] border border-red-100 shrink-0">PDF</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 truncate">${p.name}</div>
+                <div class="text-[10px] text-slate-500">${p.size}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openMedia('${p.id}','pdf')" class="uv-gradient text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">Preview PDF</button>
+              <a href="${p.dataUrl}" download="${p.name}" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#CBEED8] text-[#055C2B] text-[11px] font-bold hover:bg-[#E8F7EE]">Download</a>
+            </div>
+          </div>
+        `).join('');
+      }
+      return out + '</div>';
+    }
+
+    function openMedia(attId, type) {
+      let found = null;
+      [...state.feed, ...state.news].forEach(item => {
+        const hit = (item.attachments || []).find(a => a.id === attId);
+        if (hit) found = hit;
+      });
+      if (!found) return showToast('Lampiran tidak ditemukan.');
+      document.getElementById('mediaModalTitle').textContent = found.name;
+      const dl = document.getElementById('mediaModalDownload');
+      dl.href = found.dataUrl;
+      dl.download = found.name;
+      document.getElementById('mediaModalBody').innerHTML = type === 'image'
+        ? `<img src="${found.dataUrl}" class="max-w-full max-h-[75vh] rounded-xl shadow object-contain" />`
+        : `<iframe src="${found.dataUrl}" class="w-full h-[75vh] rounded-xl border border-[#CBEED8] bg-white"></iframe>`;
+      const m = document.getElementById('mediaModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeMediaModal() {
+      const m = document.getElementById('mediaModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      document.getElementById('mediaModalBody').innerHTML = '';
+    }
+
+    // ==================== VIEWS ====================
+    function renderPostCard(p) {
+      const quickEmojis = ['❤️', '😂', '😮', '😢', '👏', '🔥', '🎉'];
+      const reactions = p.reactions || {};
+      const userReactions = p.userReactions || [];
+      const reactionEntries = Object.entries(reactions).filter(([, count]) => count > 0);
+      return `
+        <article class="uv-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${p.avatar || 'https://placehold.co/80x80/055C2B/FFFFFF?text=UV'}" alt="${p.author}" class="w-10 h-10 rounded-full object-cover border border-[#CBEED8] shrink-0" />
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-slate-900 truncate">${p.author}</div>
+                <div class="text-[11px] text-slate-500 truncate">${p.role} · ${p.time}</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#E8F7EE] text-[#055C2B] text-[10px] font-bold shrink-0">${p.category}</span>
+          </div>
+          <div class="text-sm text-slate-700 leading-relaxed">${p.text}</div>
+          ${renderAttachmentsHTML(p.attachments)}
+
+          ${reactionEntries.length ? `
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              ${reactionEntries.map(([emoji, count]) => {
+                const active = userReactions.includes(emoji);
+                return `
+                  <button onclick="togglePostReaction(${p.id}, '${emoji}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border transition ${active ? 'bg-[#E8F7EE] border-[#129A47] text-[#055C2B]' : 'bg-[#F4FAF6] border-[#CBEED8] text-slate-700 hover:bg-[#E8F7EE]'}">
+                    <span>${emoji}</span>
+                    <span>${count}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          <div class="pt-3 border-t border-[#CBEED8]/70 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 relative">
+              <button onclick="togglePostCheer(${p.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition ${p.cheered ? 'bg-[#E8F7EE] text-[#055C2B] border border-[#129A47]' : 'bg-[#F4FAF6] text-slate-600 hover:bg-[#E8F7EE] hover:text-[#055C2B] border border-[#CBEED8]'}">
+                <span>👏</span>
+                <span>Cheer (${p.cheers})</span>
+              </button>
+              <button onclick="toggleEmojiPicker(${p.id})" title="Tambah Reaksi Emote" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#F4FAF6] text-slate-600 hover:bg-[#E8F7EE] hover:text-[#055C2B] border border-[#CBEED8] transition">
+                <span>😊+</span>
+              </button>
+              <div id="emoji-picker-${p.id}" class="hidden absolute bottom-full left-0 mb-2 bg-white border border-[#CBEED8] shadow-xl rounded-full px-2 py-1.5 flex items-center gap-1 z-30">
+                ${quickEmojis.map(em => `
+                  <button onclick="togglePostReaction(${p.id}, '${em}'); toggleEmojiPicker(${p.id})" class="w-8 h-8 rounded-full hover:bg-[#E8F7EE] hover:scale-125 transition flex items-center justify-center text-lg" title="${em}">${em}</button>
+                `).join('')}
+              </div>
+            </div>
+            <span class="text-[11px] text-slate-400 font-medium">${(p.comments || []).length} Komentar</span>
+          </div>
+          ${(p.comments || []).length ? `
+            <div class="space-y-2 pt-2">
+              ${p.comments.map(cm => `
+                <div class="px-3 py-2 rounded-xl bg-[#F4FAF6] border border-[#CBEED8]/60 text-xs">
+                  <span class="font-bold text-[#055C2B]">${cm.author}:</span>
+                  <span class="text-slate-700 ml-1">${cm.text}</span>
+                </div>
+              `).join('')}
+            </div>` : ''}
+          <div class="flex gap-2 pt-1">
+            <input id="ci-${p.id}" type="text" placeholder="Tulis komentar..." onkeypress="if(event.key==='Enter') addComment(${p.id})" class="flex-1 text-xs px-3 py-2 rounded-xl bg-[#F4FAF6] border border-[#CBEED8] focus:outline-none focus:border-[#129A47]" />
+            <button onclick="addComment(${p.id})" class="px-3.5 py-2 rounded-xl bg-white border border-[#CBEED8] text-[#055C2B] text-xs font-bold hover:bg-[#E8F7EE] transition">Kirim</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeedPage(c) {
+      const filteredFeed = state.feed.filter(p => {
+        const mc = feedFilterCategory === 'all' || p.category === feedFilterCategory;
+        const mq = p.text.toLowerCase().includes(feedSearchQuery.toLowerCase()) || p.author.toLowerCase().includes(feedSearchQuery.toLowerCase());
+        return mc && mq;
+      });
+      c.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-extrabold text-[#055C2B]">Feed and social</h1>
+            <p class="text-xs text-slate-500">Diskusi, update tim, lampiran dokumen PDF/foto, dan apresiasi harian.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" value="${feedSearchQuery}" oninput="feedSearchQuery=this.value; renderView()" placeholder="Cari postingan..." class="text-xs px-3 py-2 rounded-xl bg-white border border-[#CBEED8] focus:outline-none focus:border-[#129A47] w-44" />
+            <select onchange="feedFilterCategory=this.value; renderView()" class="text-xs px-3 py-2 rounded-xl bg-white border border-[#CBEED8] font-semibold text-[#055C2B]">
+              <option value="all" ${feedFilterCategory==='all'?'selected':''}>Semua Kategori</option>
+              <option value="Tech" ${feedFilterCategory==='Tech'?'selected':''}>Tech</option>
+              <option value="Recognition" ${feedFilterCategory==='Recognition'?'selected':''}>Recognition</option>
+            </select>
+          </div>
+        </div>
+        <div class="uv-card rounded-2xl p-4 space-y-3">
+          <textarea id="socialPostInput" rows="2" placeholder="Bagikan update, dokumen, atau apresiasi untuk tim Ultra Voucher..." class="w-full text-sm bg-[#F4FAF6] border border-[#CBEED8] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#129A47] resize-none"></textarea>
+          <div id="preview-social" class="hidden flex flex-wrap gap-2"></div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F4FAF6] hover:bg-[#E8F7EE] border border-[#CBEED8] text-[#055C2B] text-xs font-bold transition">
+              <span>📎 Lampirkan Foto / PDF</span>
+              <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" class="hidden" onchange="handleAttachmentSelect(this,'social')" />
+            </label>
+            <button onclick="submitPost('socialPostInput','social')" class="uv-gradient text-white text-xs font-bold px-5 py-2 rounded-xl hover:opacity-95 transition">Post</button>
+          </div>
+        </div>
+        <div class="space-y-4">
+          ${filteredFeed.map(renderPostCard).join('') || `<div class="uv-card rounded-2xl p-8 text-center text-xs text-slate-400">Tidak ada postingan yang cocok.</div>`}
+        </div>
+      `;
+    }
+
+    function renderView() {
+      const c = document.getElementById('viewContainer');
+      if (currentView === 'home') renderHome(c);
+      else if (currentView === 'news') renderNews(c);
+      else if (currentView === 'tasks') renderTasks(c);
+      else if (currentView === 'feed') renderFeedPage(c);
+      else if (currentView === 'payroll') renderPayroll(c);
+      else if (currentView === 'mustreads') renderMustReads(c);
+      else if (currentView === 'recognition') renderRecognition(c);
+      else if (currentView === 'events') renderEvents(c);
+      else if (currentView === 'rooms') renderRoomsPage(c);
+      else if (currentView === 'attendance') renderAttendancePage(c);
+      else if (currentView === 'newsletters') renderNewsletters(c);
+      else if (currentView === 'surveys') renderSurveys(c);
+      else if (currentView === 'admin') renderAdmin(c);
+    }
+
+    function renderHome(c) {
+      const published = state.news.filter(n => n.status === 'published');
+      const hero1 = published[0], hero2 = published[1];
+      const rec = state.recognitions[0];
+      const filteredFeed = state.feed.filter(p => {
+        const mc = feedFilterCategory === 'all' || p.category === feedFilterCategory;
+        const mq = p.text.toLowerCase().includes(feedSearchQuery.toLowerCase()) || p.author.toLowerCase().includes(feedSearchQuery.toLowerCase());
+        return mc && mq;
+      });
+
+      c.innerHTML = `
+        <!-- General Company Info Strip (Clean & Relevant for All Employees) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button onclick="navigate('events')" class="uv-card rounded-2xl p-4 text-left hover:border-[#129A47] transition flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-[#E8F7EE] text-[#055C2B] flex items-center justify-center shrink-0 text-lg">📅</div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#129A47]">Next Company Event</div>
+              <div class="text-sm font-extrabold text-slate-900 truncate mt-0.5">Townhall Ultra Voucher Q2 Review</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">05 Jul 2026 · 10:00 WIB</div>
+            </div>
+          </button>
+
+          <button onclick="navigate('payroll')" class="uv-card rounded-2xl p-4 text-left hover:border-[#129A47] transition flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-[#FEF7E6] text-[#D9A01E] flex items-center justify-center shrink-0 text-lg">🎉</div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#D9A01E]">Employee Info</div>
+              <div class="text-sm font-extrabold text-slate-900 truncate mt-0.5">Cuti Bersama & Kalender Kantor</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Cek jadwal libur & benefit karyawan</div>
+            </div>
+          </button>
+
+          <button onclick="navigate('rooms')" class="uv-card rounded-2xl p-4 text-left hover:border-[#129A47] transition flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-[#E8F7EE] text-[#055C2B] flex items-center justify-center shrink-0 text-lg">🏢</div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#129A47]">Quick Services</div>
+              <div class="text-sm font-extrabold text-slate-900 truncate mt-0.5">${(state.rooms || []).filter(r => r.status === 'Available').length} Ruang Meeting Available</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Klik untuk reservasi ruangan</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Asymmetric Hero News -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          ${hero1 ? `
+            <article onclick="openArticleModal(${hero1.id})" class="lg:col-span-2 uv-card rounded-2xl overflow-hidden cursor-pointer hover:border-[#129A47] transition flex flex-col">
+              <div class="relative h-64 overflow-hidden">
+                <img src="${hero1.image}" onerror="this.src='https://placehold.co/900x450/055C2B/FFFFFF?text=Ultra+Voucher+Q2+2026'" class="w-full h-full object-cover" />
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full uv-gradient text-white text-[11px] font-bold">${hero1.category}</span>
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-extrabold text-slate-900 leading-snug">${hero1.title}</h3>
+                <p class="text-xs text-slate-500 mt-1.5">oleh ${hero1.author} · ${hero1.date}</p>
+              </div>
+            </article>` : ''}
+          ${hero2 ? `
+            <article onclick="openArticleModal(${hero2.id})" class="uv-card rounded-2xl overflow-hidden cursor-pointer hover:border-[#129A47] transition flex flex-col">
+              <div class="relative h-64 overflow-hidden">
+                <img src="${hero2.image}" onerror="this.src='https://placehold.co/600x450/129A47/FFFFFF?text=Cloud+Efficiency'" class="w-full h-full object-cover" />
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#D9A01E] text-white text-[11px] font-bold">${hero2.category}</span>
+              </div>
+              <div class="p-5">
+                <h3 class="text-base font-extrabold text-slate-900 leading-snug">${hero2.title}</h3>
+                <p class="text-xs text-slate-500 mt-1.5">oleh ${hero2.author} · ${hero2.readTime}</p>
+              </div>
+            </article>` : ''}
+        </div>
+
+        <!-- Feed + Right Rail -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="uv-card rounded-2xl p-4 space-y-3">
+              <textarea id="homePostInput" rows="2" placeholder="Bagikan update, dokumen, atau apresiasi untuk tim Ultra Voucher..." class="w-full text-sm bg-[#F4FAF6] border border-[#CBEED8] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#129A47] resize-none"></textarea>
+              <div id="preview-home" class="hidden flex flex-wrap gap-2"></div>
+              <div class="flex items-center justify-between gap-2">
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F4FAF6] hover:bg-[#E8F7EE] border border-[#CBEED8] text-[#055C2B] text-xs font-bold transition">
+                  <span>📎 Lampirkan Foto / PDF</span>
+                  <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" class="hidden" onchange="handleAttachmentSelect(this,'home')" />
+                </label>
+                <button onclick="submitPost('homePostInput','home')" class="uv-gradient text-white text-xs font-bold px-5 py-2 rounded-xl hover:opacity-95 transition">Post</button>
+              </div>
+            </div>
+            <div class="space-y-4">${filteredFeed.map(renderPostCard).join('')}</div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-5">
+            <div class="uv-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-extrabold text-[#055C2B]">Your tasks</h3>
+                <button onclick="navigate('tasks')" class="text-xs font-bold text-[#D9A01E] hover:underline">View all</button>
+              </div>
+              <div class="space-y-2">
+                ${state.tasks.slice(0, 4).map(t => `
+                  <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-[#F4FAF6] cursor-pointer">
+                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" class="mt-0.5 accent-[#129A47]" />
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold ${t.done ? 'line-through text-slate-400' : 'text-slate-900'}">${t.title}</div>
+                      <div class="text-[10px] text-slate-400">${t.source}</div>
+                    </div>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="uv-card rounded-2xl p-5 border-t-4 border-t-[#D9A01E]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#D9A01E]">Team Recognition</div>
+              <h3 class="font-extrabold text-sm text-[#055C2B] mt-1">${rec.recipients}</h3>
+              <div class="flex flex-wrap gap-1.5 my-2">${rec.values.map(v => `<span class="px-2 py-0.5 rounded-full bg-[#E8F7EE] text-[#055C2B] text-[10px] font-bold">${v}</span>`).join('')}</div>
+              <p class="text-xs text-slate-600 leading-relaxed">"${rec.message}"</p>
+              <div class="mt-3 pt-3 border-t border-[#CBEED8]/70 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500"><b>${rec.cheers}</b> Cheers</span>
+                <button onclick="cheerRecognition(${rec.id})" class="uv-gradient text-white text-xs font-bold px-3.5 py-1.5 rounded-xl">Cheer</button>
+              </div>
+            </div>
+
+            <!-- Compact Quick-Access Meeting Rooms Widget -->
+            <div class="uv-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-extrabold text-[#055C2B]">Meeting Rooms</h3>
+                <button onclick="navigate('rooms')" class="text-xs font-bold text-[#129A47] hover:underline">Book room →</button>
+              </div>
+              <div class="space-y-2 text-xs">
+                ${(state.rooms || []).slice(0, 3).map(r => `
+                  <div class="flex items-center justify-between p-2 rounded-xl bg-[#F4FAF6] border border-[#CBEED8]/70">
+                    <div class="min-w-0">
+                      <div class="font-bold text-slate-900 truncate">${r.name}</div>
+                      <div class="text-[10px] text-slate-500">Kapasitas ${r.capacity} org</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${r.status === 'Available' ? 'bg-[#E8F7EE] text-[#055C2B]' : 'bg-[#FEF7E6] text-[#D9A01E]'}">${r.status}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Compact Quick-Access Absensi (Google SSO) Widget -->
+            <div class="uv-card rounded-2xl p-5 border-t-4 border-t-[#129A47]">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-sm font-extrabold text-[#055C2B]">Absensi Hari Ini</h3>
+                <button onclick="navigate('attendance')" class="text-xs font-bold text-[#129A47] hover:underline">Detail →</button>
+              </div>
+              ${(() => {
+                if (!state.currentUser) {
+                  return `
+                    <p class="text-xs text-slate-500 mb-3">Login dengan Google SSO untuk melakukan Clock In / Clock Out.</p>
+                    <button onclick="openSsoModal()" class="w-full py-2 rounded-xl bg-white border border-[#CBEED8] hover:bg-[#E8F7EE] text-[#055C2B] text-xs font-bold flex items-center justify-center gap-2 transition">
+                      <span>Sign in with Google SSO</span>
+                    </button>
+                  `;
+                }
+                const today = new Date().toISOString().slice(0, 10);
+                const recToday = (state.attendance || []).find(a => a.email === state.currentUser.email && a.date === today);
+                return `
+                  <div class="text-xs text-slate-700 mb-3">
+                    <div class="font-bold text-slate-900">${state.currentUser.name}</div>
+                    <div class="text-[11px] text-slate-500">${recToday ? `Status: <b>${recToday.status}</b> (${recToday.clockIn}${recToday.clockOut ? ' – ' + recToday.clockOut : ''})` : 'Belum absen hari ini'}</div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="clockInUser()" ${recToday ? 'disabled' : ''} class="flex-1 py-2 rounded-xl text-xs font-bold transition ${!recToday ? 'uv-gradient text-white' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">Clock In</button>
+                    <button onclick="clockOutUser()" ${(!recToday || recToday.clockOut) ? 'disabled' : ''} class="flex-1 py-2 rounded-xl text-xs font-bold border transition ${(recToday && !recToday.clockOut) ? 'border-[#D9A01E] bg-[#FEF7E6] text-[#8A6206] hover:bg-amber-100' : 'border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed'}">Clock Out</button>
+                  </div>
+                `;
+              })()}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNews(c) {
+      const list = state.news.filter(n => n.status === 'published');
+      c.innerHTML = `
+        <div><h1 class="text-2xl font-extrabold text-[#055C2B]">News and updates</h1><p class="text-xs text-slate-500">Berita resmi, roadmap pengembangan, dan capaian terbaru.</p></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${list.map(n => `
+            <article onclick="openArticleModal(${n.id})" class="uv-card rounded-2xl overflow-hidden cursor-pointer hover:border-[#129A47] transition flex flex-col">
+              <div class="h-44 overflow-hidden relative"><img src="${n.image}" class="w-full h-full object-cover" /><span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-[#055C2B] text-[10px] font-bold">${n.category}</span></div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div><h3 class="font-extrabold text-base text-slate-900">${n.title}</h3><p class="text-xs text-slate-600 mt-2">${n.summary}</p></div>
+                <div class="text-[11px] text-slate-400 mt-4 flex justify-between"><span>oleh ${n.author} · ${n.date}</span><span class="font-bold text-[#129A47]">Baca →</span></div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderTasks(c) {
+      const list = state.tasks.filter(t => taskFilterStatus === 'all' || (taskFilterStatus === 'done' ? t.done : !t.done));
+      c.innerHTML = `
+        <div class="flex items-center justify-between gap-3">
+          <div><h1 class="text-2xl font-extrabold text-[#055C2B]">Work and tasks</h1><p class="text-xs text-slate-500">Daftar tugas terintegrasi Jira, UVIT, dan Compliance.</p></div>
+          <div class="flex gap-1.5">
+            ${['all', 'open', 'done'].map(s => `<button onclick="taskFilterStatus='${s}'; renderView()" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${taskFilterStatus === s ? 'uv-gradient text-white border-transparent' : 'bg-white border-[#CBEED8] text-slate-600'}">${s === 'all' ? 'All' : s === 'open' ? 'Open' : 'Done'}</button>`).join('')}
+          </div>
+        </div>
+        <div class="uv-card rounded-2xl p-4 flex gap-2">
+          <input id="pageTaskInput" type="text" placeholder="Tambah tugas baru..." class="flex-1 text-xs px-3.5 py-2.5 rounded-xl bg-[#F4FAF6] border border-[#CBEED8]" />
+          <select id="pageTaskSource" class="text-xs px-3 py-2.5 rounded-xl bg-[#F4FAF6] border border-[#CBEED8] font-semibold"><option>Jira</option><option>UVIT</option><option>Compliance</option></select>
+          <button onclick="addPageTask()" class="uv-gradient text-white text-xs font-bold px-5 py-2.5 rounded-xl">+ Tambah</button>
+        </div>
+        <div class="uv-card rounded-2xl divide-y divide-[#CBEED8]">
+          ${list.map(t => `
+            <div class="p-4 flex items-center justify-between">
+              <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" class="accent-[#129A47]" /><div><div class="text-sm font-semibold ${t.done ? 'line-through text-slate-400' : 'text-slate-900'}">${t.title}</div><div class="text-[11px] text-slate-400">${t.source}</div></div></label>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${t.done ? 'bg-[#E8F7EE] text-[#055C2B]' : 'bg-[#FEF7E6] text-[#D9A01E]'}">${t.done ? 'Completed' : t.status}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderPayroll(c) {
+      c.innerHTML = `
+        <h1 class="text-2xl font-extrabold text-[#055C2B]">Payroll and benefits</h1>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="uv-card rounded-2xl p-6 space-y-3"><h3 class="font-extrabold text-base">Slip Gaji & Pajak PPh 21</h3><p class="text-xs text-slate-600">Unduh slip gaji bulanan dan bukti potong pajak tahunan melalui SSO HRIS.</p><button onclick="showToast('Membuka Portal HRIS (SSO)')" class="uv-gradient text-white text-xs font-bold px-4 py-2 rounded-xl">Buka Slip Gaji</button></div>
+          <div class="uv-card rounded-2xl p-6 space-y-3"><h3 class="font-extrabold text-base">Asuransi Kesehatan & Plafon</h3><p class="text-xs text-slate-600">Informasi plafon rawat jalan, rawat inap, kacamata, dan rumah sakit rekanan.</p><button onclick="showToast('Menampilkan detail plafon asuransi')" class="px-4 py-2 rounded-xl border border-[#CBEED8] bg-[#F4FAF6] text-[#055C2B] text-xs font-bold">Lihat Plafon</button></div>
+        </div>
+      `;
+    }
+
+    function renderMustReads(c) {
+      c.innerHTML = `
+        <h1 class="text-2xl font-extrabold text-[#055C2B]">Must reads</h1>
+        <div class="space-y-4">
+          ${state.mustReads.map(m => `
+            <div class="uv-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2"><h3 class="font-extrabold text-sm text-slate-900">${m.title}</h3><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${m.acknowledged ? 'bg-[#E8F7EE] text-[#055C2B]' : 'bg-[#FEF7E6] text-[#D9A01E]'}">${m.acknowledged ? '✓ Acknowledged' : 'Action Required'}</span></div>
+                <p class="text-xs text-slate-600 mt-1">${m.summary}</p>
+                <div class="text-[11px] text-slate-400 mt-1">${m.owner} · Tenggat: ${m.due}</div>
+              </div>
+              ${!m.acknowledged ? `<button onclick="ackMustRead(${m.id})" class="uv-gradient text-white text-xs font-bold px-4 py-2.5 rounded-xl shrink-0">I Have Read & Acknowledge</button>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderRecognition(c) {
+      c.innerHTML = `
+        <h1 class="text-2xl font-extrabold text-[#055C2B]">Recognition and rewards</h1>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="uv-card rounded-2xl p-5 space-y-3 h-fit">
+            <h3 class="font-extrabold text-sm text-[#055C2B]">Give Recognition</h3>
+            <select id="recName" class="w-full text-xs px-3 py-2 rounded-xl bg-[#F4FAF6] border border-[#CBEED8] font-semibold">${state.users.map(u => `<option>${u.name}</option>`).join('')}</select>
+            <select id="recValue" class="w-full text-xs px-3 py-2 rounded-xl bg-[#F4FAF6] border border-[#CBEED8] font-semibold"><option>Reliability</option><option>Security</option><option>Teamwork</option></select>
+            <textarea id="recMsg" rows="3" placeholder="Tulis pesan apresiasi..." class="w-full text-xs px-3 py-2 rounded-xl bg-[#F4FAF6] border border-[#CBEED8]"></textarea>
+            <button onclick="submitRecognition()" class="w-full uv-gradient text-white text-xs font-bold py-2.5 rounded-xl">Kirim Apresiasi</button>
+          </div>
+          <div class="lg:col-span-2 space-y-4">
+            ${state.recognitions.map(r => `
+              <div class="uv-card rounded-2xl p-5 space-y-2">
+                <div class="flex items-center justify-between"><span class="font-extrabold text-sm text-[#055C2B]">🏆 ${r.recipients}</span><div class="flex gap-1">${r.values.map(v => `<span class="px-2 py-0.5 rounded-full bg-[#E8F7EE] text-[#055C2B] text-[10px] font-bold">${v}</span>`).join('')}</div></div>
+                <p class="text-sm text-slate-700">"${r.message}"</p>
+                <div class="flex justify-between items-center pt-2 border-t border-[#CBEED8]/60 text-xs"><span class="text-slate-400">${r.sender}</span><button onclick="cheerRecognition(${r.id})" class="px-3 py-1 rounded-xl bg-[#E8F7EE] text-[#055C2B] font-bold">👏 Cheer (${r.cheers})</button></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEvents(c) {
+      c.innerHTML = `
+        <h1 class="text-2xl font-extrabold text-[#055C2B]">Events</h1>
+        <div class="space-y-4">
+          ${state.events.map(ev => `
+            <div class="uv-card rounded-2xl p-5 flex items-center justify-between gap-4">
+              <div><h3 class="font-extrabold text-base text-slate-900">${ev.title}</h3><p class="text-xs text-slate-500 mt-1">📅 ${ev.date} · 📍 ${ev.location}</p></div>
+              <button onclick="toggleRsvp(${ev.id})" class="px-4 py-2 rounded-xl text-xs font-bold ${ev.rsvp ? 'bg-[#E8F7EE] text-[#055C2B] border border-[#129A47]' : 'uv-gradient text-white'}">${ev.rsvp ? '✓ RSVP Confirmed' : 'RSVP Sekarang'}</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderRoomsPage(c) {
+      const rooms = state.rooms || [];
+      const reservations = state.reservations || [];
+      c.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h1 class="text-2xl font-extrabold text-[#055C2B]">Meeting Rooms</h1>
+            <p class="text-xs text-slate-500">Cek ketersediaan dan reservasi ruang meeting secara real-time (terhubung ke Super Admin).</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-full bg-[#E8F7EE] text-[#055C2B] text-xs font-bold border border-[#CBEED8] self-start sm:self-auto">
+            ${rooms.filter(r => r.status === 'Available').length} dari ${rooms.length} Ruangan Available
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${rooms.map(r => `
+            <div class="uv-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-extrabold text-base text-slate-900">${r.name}</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">${r.location}</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${r.status === 'Available' ? 'bg-[#E8F7EE] text-[#055C2B]' : 'bg-[#FEF7E6] text-[#D9A01E]'}">${r.status}</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-[#F4FAF6] border border-[#CBEED8] rounded-xl px-3 py-2">
+                  <svg class="w-4 h-4 text-[#129A47] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span>Kapasitas: <b>${r.capacity} orang</b></span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${(r.facilities || []).map(f => `<span class="px-2 py-0.5 rounded-full bg-white border border-[#CBEED8] text-[#055C2B] text-[10px] font-bold">${f}</span>`).join('')}
+                </div>
+              </div>
+              <button
+                onclick="openBookingModal(${r.id})"
+                ${r.status !== 'Available' ? 'disabled' : ''}
+                class="w-full py-2.5 rounded-xl text-xs font-bold transition ${r.status === 'Available' ? 'uv-gradient text-white shadow-sm hover:opacity-95' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}"
+              >
+                ${r.status === 'Available' ? 'Reservasi Ruangan' : 'Sedang Maintenance'}
+              </button>
+            </div>
+          `).join('') || `<div class="col-span-full uv-card rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada ruangan yang dibuat oleh Super Admin.</div>`}
+        </div>
+
+        <div class="uv-card rounded-2xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#CBEED8] flex items-center justify-between">
+            <div>
+              <h2 class="font-extrabold text-sm text-[#055C2B]">My Reservations</h2>
+              <p class="text-[11px] text-slate-500">Daftar jadwal meeting aktif. Anda dapat membatalkan reservasi kapan saja.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-[#E8F7EE] text-[#055C2B] text-[10px] font-bold">${reservations.length} Booking</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#F4FAF6] text-[#055C2B] uppercase font-bold border-b border-[#CBEED8]">
+                <tr>
+                  <th class="p-3.5">Ruangan</th>
+                  <th class="p-3.5">Tanggal</th>
+                  <th class="p-3.5">Waktu</th>
+                  <th class="p-3.5">Judul Meeting</th>
+                  <th class="p-3.5">Organizer</th>
+                  <th class="p-3.5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#CBEED8]/70">
+                ${reservations.map(b => `
+                  <tr>
+                    <td class="p-3.5 font-bold text-slate-900">${b.roomName}</td>
+                    <td class="p-3.5 text-slate-600">${b.date}</td>
+                    <td class="p-3.5 font-semibold text-[#055C2B]">${b.startTime} – ${b.endTime}</td>
+                    <td class="p-3.5 font-medium text-slate-800">${b.title}</td>
+                    <td class="p-3.5 text-slate-600">${b.organizer}</td>
+                    <td class="p-3.5 text-right">
+                      <button onclick="cancelReservation(${b.id})" class="px-2.5 py-1 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 font-semibold">Batalkan</button>
+                    </td>
+                  </tr>
+                `).join('') || `<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada reservasi aktif.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNewsletters(c) {
+      c.innerHTML = `
+        <h1 class="text-2xl font-extrabold text-[#055C2B]">Newsletters</h1>
+        <div class="grid md:grid-cols-2 gap-5">
+          ${state.newsletters.map(nl => `
+            <div class="uv-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+              <div><span class="px-2.5 py-0.5 rounded-full bg-[#E8F7EE] text-[#055C2B] text-[10px] font-bold">${nl.date}</span><h3 class="font-extrabold text-lg text-slate-900 mt-2">${nl.title}</h3><p class="text-xs text-slate-600 mt-2">${nl.summary}</p></div>
+              <button onclick="openNewsletterModal(${nl.id})" class="w-fit uv-gradient text-white text-xs font-bold px-4 py-2 rounded-xl">Baca Ringkasan</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderSurveys(c) {
+      const total = state.survey.options.reduce((s, o) => s + o.votes, 0);
+      c.innerHTML = `
+        <h1 class="text-2xl font-extrabold text-[#055C2B]">Surveys</h1>
+        <div class="uv-card rounded-2xl p-6 max-w-2xl space-y-4">
+          <h3 class="font-extrabold text-lg text-slate-900">${state.survey.question}</h3>
+          <div class="space-y-4">
+            ${state.survey.options.map((opt, idx) => {
+              const pct = total ? Math.round((opt.votes / total) * 100) : 0;
+              return `
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-xs font-semibold"><span>${opt.label}</span><span class="text-[#055C2B] font-bold">${pct}% (${opt.votes})</span></div>
+                  <div class="w-full h-3 bg-[#F4FAF6] rounded-full overflow-hidden border border-[#CBEED8]"><div class="h-full uv-gradient" style="width:${pct}%"></div></div>
+                  ${!state.survey.voted ? `<button onclick="voteSurvey(${idx})" class="text-[11px] font-bold text-[#129A47] hover:underline">Pilih opsi ini</button>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${state.survey.voted ? '<div class="p-3 rounded-xl bg-[#E8F7EE] text-[#055C2B] text-xs font-bold">✓ Terima kasih, suara Anda tercatat!</div>' : ''}
+        </div>
+      `;
+    }
+
+    // ==================== SUPER ADMIN CONSOLE ====================
+    function renderAdmin(c) {
+      c.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-extrabold text-[#055C2B]">Super Admin Console</h1>
+            <p class="text-xs text-slate-500">Tersinkronisasi real-time dengan Main Home via <code>localStorage ('uv_intranet_state_v2')</code>.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${['dashboard', 'content', 'rooms', 'attendance', 'users', 'security', 'audit'].map(t => `
+              <button onclick="adminTab='${t}'; renderView()" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${adminTab === t ? 'uv-gradient text-white' : 'bg-white border border-[#CBEED8] text-slate-600'}">${t === 'dashboard' ? 'Overview' : t === 'content' ? 'Content & News' : t === 'rooms' ? 'Rooms & Booking' : t === 'attendance' ? 'Attendance' : t === 'users' ? 'Users & RBAC' : t === 'security' ? 'Security & SSO' : 'Audit Log'}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        ${adminTab === 'dashboard' ? `
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="uv-card rounded-2xl p-4"><div class="text-xs text-slate-500">Total Berita</div><div class="text-2xl font-extrabold text-[#055C2B]">${state.news.length}</div></div>
+            <div class="uv-card rounded-2xl p-4"><div class="text-xs text-slate-500">Published</div><div class="text-2xl font-extrabold text-[#129A47]">${state.news.filter(n => n.status === 'published').length}</div></div>
+            <div class="uv-card rounded-2xl p-4"><div class="text-xs text-slate-500">Total Users</div><div class="text-2xl font-extrabold text-[#055C2B]">${state.users.length}</div></div>
+            <div class="uv-card rounded-2xl p-4"><div class="text-xs text-slate-500">Audit Entries</div><div class="text-2xl font-extrabold text-[#D9A01E]">${state.auditLogs.length}</div></div>
+          </div>
+        ` : adminTab === 'attendance' ? `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="uv-card rounded-2xl p-4"><div class="text-xs text-slate-500">Total Log Absensi</div><div class="text-2xl font-extrabold text-[#055C2B]">${(state.attendance || []).length}</div></div>
+            <div class="uv-card rounded-2xl p-4"><div class="text-xs text-slate-500">Sedang Clocked In</div><div class="text-2xl font-extrabold text-[#129A47]">${(state.attendance || []).filter(a => a.status === 'Clocked In').length}</div></div>
+            <div class="uv-card rounded-2xl p-4"><div class="text-xs text-slate-500">Sudah Clocked Out</div><div class="text-2xl font-extrabold text-[#D9A01E]">${(state.attendance || []).filter(a => a.status === 'Clocked Out').length}</div></div>
+          </div>
+          <div class="uv-card rounded-2xl overflow-x-auto">
+            <div class="px-5 py-3.5 border-b border-[#CBEED8] flex items-center justify-between">
+              <span class="font-bold text-sm text-[#055C2B]">Monitoring Absensi Pegawai (Google SSO)</span>
+              <span class="text-[11px] font-semibold text-slate-500">Domain: @ultravoucher.co.id</span>
+            </div>
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#F4FAF6] text-[#055C2B] uppercase font-bold border-b border-[#CBEED8]">
+                <tr><th class="p-3.5">Pegawai</th><th class="p-3.5">Departemen</th><th class="p-3.5">Tanggal</th><th class="p-3.5">Clock In</th><th class="p-3.5">Clock Out</th><th class="p-3.5">Lokasi / Mode</th><th class="p-3.5">Status</th></tr>
+              </thead>
+              <tbody class="divide-y divide-[#CBEED8]/70">
+                ${(state.attendance || []).map(a => `
+                  <tr>
+                    <td class="p-3.5"><div class="font-bold text-slate-900">${a.name}</div><div class="text-[10px] text-slate-400">${a.email}</div></td>
+                    <td class="p-3.5 text-slate-600">${a.dept}</td>
+                    <td class="p-3.5 text-slate-600">${a.date}</td>
+                    <td class="p-3.5 font-bold text-[#055C2B]">${a.clockIn}</td>
+                    <td class="p-3.5 font-semibold text-slate-700">${a.clockOut || '—'}</td>
+                    <td class="p-3.5 text-slate-600">${a.mode}</td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${a.status === 'Clocked In' ? 'bg-[#E8F7EE] text-[#055C2B]' : 'bg-[#FEF7E6] text-[#D9A01E]'}">${a.status}</span></td>
+                  </tr>
+                `).join('') || `<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada log absensi.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        ` : adminTab === 'users' ? `
+          <div class="uv-card rounded-2xl overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#F4FAF6] text-[#055C2B] uppercase font-bold border-b border-[#CBEED8]">
+                <tr><th class="p-3.5">Karyawan</th><th class="p-3.5">Departemen</th><th class="p-3.5">Role (RBAC)</th></tr>
+              </thead>
+              <tbody class="divide-y divide-[#CBEED8]/70">
+                ${state.users.map(u => `
+                  <tr>
+                    <td class="p-3.5"><div class="font-bold text-slate-900">${u.name}</div><div class="text-[11px] text-slate-400">${u.email}</div></td>
+                    <td class="p-3.5 text-slate-600">${u.dept}</td>
+                    <td class="p-3.5">
+                      <select onchange="changeRole(${u.id}, this.value)" class="px-2.5 py-1.5 rounded-lg border border-[#CBEED8] bg-white font-semibold text-[#055C2B]">
+                        ${['Super Admin', 'Site Manager', 'Content Creator', 'Employee'].map(r => `<option ${u.role === r ? 'selected' : ''}>${r}</option>`).join('')}
+                      </select>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : adminTab === 'security' ? `
+          <div class="uv-card rounded-2xl p-6 max-w-2xl space-y-4">
+            <label class="flex items-center justify-between"><div><div class="font-bold text-sm text-[#055C2B]">Enforce MFA</div><div class="text-xs text-slate-500">Wajib untuk Super Admin & Site Manager</div></div><input type="checkbox" ${state.security.mfaEnforced ? 'checked' : ''} onchange="toggleSecurity('mfaEnforced','MFA')" class="w-5 h-5 accent-[#129A47]" /></label>
+            <label class="flex items-center justify-between border-t border-slate-100 pt-3"><div><div class="font-bold text-sm text-[#055C2B]">SSO Google Workspace</div><div class="text-xs text-slate-500">Hanya izinkan domain @ultravoucher.co.id</div></div><input type="checkbox" ${state.security.ssoGoogle ? 'checked' : ''} onchange="toggleSecurity('ssoGoogle','SSO')" class="w-5 h-5 accent-[#129A47]" /></label>
+            <label class="flex items-center justify-between border-t border-slate-100 pt-3"><div><div class="font-bold text-sm text-[#055C2B]">Mask Sensitive Data Logs</div><div class="text-xs text-slate-500">Otomatis sembunyikan PIN voucher & API secret</div></div><input type="checkbox" ${state.security.maskLogs ? 'checked' : ''} onchange="toggleSecurity('maskLogs','Mask Logs')" class="w-5 h-5 accent-[#129A47]" /></label>
+          </div>
+        ` : `
+          <div class="uv-card rounded-2xl divide-y divide-[#CBEED8]/70">
+            ${state.auditLogs.map(l => `<div class="p-4 flex justify-between text-xs"><div><b class="text-[#055C2B]">${l.actor}</b> — ${l.action}</div><span class="text-slate-400 font-mono">${l.time}</span></div>`).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    // ==================== ACTIONS ====================
+    function submitPost(id, scope) {
+      const el = document.getElementById(id);
+      const text = el.value.trim();
+      const attachments = (pendingAttachments[scope] || []).slice();
+      if (!text && !attachments.length) return showToast('Tulis pesan atau lampirkan foto/PDF terlebih dahulu.');
+      state.feed.unshift({
+        id: Date.now(), author: 'Team Member', role: 'Ultra Voucher', category: 'Tech',
+        avatar: 'https://placehold.co/80x80/055C2B/FFFFFF?text=UV', time: 'Baru saja',
+        text: text || 'Lampiran dokumen/foto terbaru:', attachments, cheers: 0, cheered: false, reactions: {}, userReactions: [], comments: []
+      });
+      pendingAttachments[scope] = [];
+      saveState();
+      showToast('Postingan berhasil diterbitkan!');
+    }
+    function togglePostCheer(id) {
+      const p = state.feed.find(x => x.id === id);
+      if (p) { p.cheered = !p.cheered; p.cheers += p.cheered ? 1 : -1; saveState(); }
+    }
+    function toggleEmojiPicker(id) {
+      document.querySelectorAll('[id^="emoji-picker-"]').forEach(el => {
+        if (el.id !== 'emoji-picker-' + id) el.classList.add('hidden');
+      });
+      const picker = document.getElementById('emoji-picker-' + id);
+      if (picker) picker.classList.toggle('hidden');
+    }
+    function togglePostReaction(id, emoji) {
+      const p = state.feed.find(x => x.id === id);
+      if (!p) return;
+      if (!p.reactions) p.reactions = {};
+      if (!p.userReactions) p.userReactions = [];
+      const idx = p.userReactions.indexOf(emoji);
+      if (idx >= 0) {
+        p.userReactions.splice(idx, 1);
+        p.reactions[emoji] = Math.max(0, (p.reactions[emoji] || 1) - 1);
+        if (p.reactions[emoji] === 0) delete p.reactions[emoji];
+      } else {
+        p.userReactions.push(emoji);
+        p.reactions[emoji] = (p.reactions[emoji] || 0) + 1;
+      }
+      saveState();
+    }
+    function addComment(id) {
+      const inp = document.getElementById('ci-' + id);
+      if (!inp || !inp.value.trim()) return;
+      const p = state.feed.find(x => x.id === id);
+      if (p) { p.comments.push({ author: 'Anda', text: inp.value.trim() }); saveState(); }
+    }
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) { t.done = !t.done; saveState(); }
+    }
+    function addPageTask() {
+      const inp = document.getElementById('pageTaskInput');
+      if (!inp || !inp.value.trim()) return;
+      state.tasks.unshift({ id: Date.now(), title: inp.value.trim(), source: document.getElementById('pageTaskSource').value, status: 'To Do', done: false });
+      saveState();
+    }
+    function ackMustRead(id) {
+      const m = state.mustReads.find(x => x.id === id);
+      if (m) { m.acknowledged = true; saveState('Acknowledged Must Read: ' + m.title); }
+    }
+    function cheerRecognition(id) {
+      const r = state.recognitions.find(x => x.id === id);
+      if (r) { r.cheers++; saveState(); showToast('Cheer terkirim!'); }
+    }
+    function submitRecognition() {
+      const name = document.getElementById('recName').value;
+      const val = document.getElementById('recValue').value;
+      const msg = document.getElementById('recMsg').value.trim();
+      if (!msg) return showToast('Tulis pesan apresiasi.');
+      state.recognitions.unshift({ id: Date.now(), recipients: name, values: [val], message: msg, sender: 'Team Member', cheers: 1 });
+      saveState(`Recognition sent to ${name}`);
+      showToast(`Apresiasi terkirim ke ${name}!`);
+    }
+    function toggleRsvp(id) {
+      const e = state.events.find(x => x.id === id);
+      if (e) { e.rsvp = !e.rsvp; saveState(); }
+    }
+    function voteSurvey(idx) {
+      if (state.survey.voted) return;
+      state.survey.options[idx].votes++;
+      state.survey.voted = true;
+      saveState();
+    }
+    function savePinnedAlert() {
+      state.pinnedAlert = document.getElementById('adminAlertInp').value.trim();
+      saveState('Updated Pinned Alert');
+      showToast('Pinned Alert diperbarui!');
+    }
+    function addAdminNews() {
+      const title = document.getElementById('admNewsTitle').value.trim();
+      const cat = document.getElementById('admNewsCat').value.trim() || 'Executive Corner';
+      const sum = document.getElementById('admNewsSum').value.trim() || 'Pembaruan resmi dari Ultra Voucher.';
+      const attachments = (pendingAttachments.admin || []).slice();
+      if (!title) return showToast('Judul berita wajib diisi.');
+      const firstImg = attachments.find(a => a.type === 'image');
+      state.news.unshift({
+        id: Date.now(), title, category: cat, author: 'Super Admin', date: 'Des 2026', readTime: '3 min read',
+        status: 'published', featured: true,
+        image: firstImg ? firstImg.dataUrl : 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
+        attachments, summary: sum, content: sum
+      });
+      pendingAttachments.admin = [];
+      saveState(`Published berita baru: ${title}`);
+      showToast('Berita dipublikasikan ke Main Home!');
+    }
+    function toggleNewsPublish(id) {
+      const n = state.news.find(x => x.id === id);
+      if (n) { n.status = n.status === 'published' ? 'draft' : 'published'; saveState(`Status "${n.title}" -> ${n.status}`); }
+    }
+    function deleteNewsItem(id) {
+      const n = state.news.find(x => x.id === id);
+      state.news = state.news.filter(x => x.id !== id);
+      saveState(`Deleted news: ${n ? n.title : id}`);
+    }
+    function changeRole(id, role) {
+      const u = state.users.find(x => x.id === id);
+      if (u) { u.role = role; saveState(`Role ${u.name} -> ${role}`); showToast(`Role ${u.name} diperbarui.`); }
+    }
+    function toggleSecurity(key, label) {
+      state.security[key] = !state.security[key];
+      saveState(`Security toggle ${label} -> ${state.security[key] ? 'ON' : 'OFF'}`);
+    }
+
+    // ==================== ROOM MANAGEMENT & RESERVATIONS ====================
+    function addAdminRoom(e) {
+      e.preventDefault();
+      const name = document.getElementById('admRoomName').value.trim();
+      const location = document.getElementById('admRoomLocation').value.trim();
+      const capacity = parseInt(document.getElementById('admRoomCap').value, 10) || 4;
+      const status = document.getElementById('admRoomStatus').value;
+      const facilities = Array.from(document.querySelectorAll('input[name="admRoomFac"]:checked')).map(cb => cb.value);
+      if (!name) return;
+      if (!state.rooms) state.rooms = [];
+      state.rooms.push({ id: Date.now(), name, location, capacity, facilities, status });
+      saveState(`Created meeting room: ${name} (${status}, cap ${capacity})`);
+      showToast(`Ruangan "${name}" berhasil ditambahkan!`);
+    }
+    function toggleRoomStatus(id) {
+      const r = (state.rooms || []).find(x => x.id === id);
+      if (!r) return;
+      r.status = r.status === 'Available' ? 'Maintenance' : 'Available';
+      saveState(`Changed room status "${r.name}" -> ${r.status}`);
+      showToast(`Status "${r.name}" diubah ke ${r.status}`);
+    }
+    function deleteAdminRoom(id) {
+      const r = (state.rooms || []).find(x => x.id === id);
+      state.rooms = (state.rooms || []).filter(x => x.id !== id);
+      state.reservations = (state.reservations || []).filter(b => b.roomId !== id);
+      saveState(`Deleted meeting room: ${r ? r.name : id}`);
+      showToast('Ruangan berhasil dihapus.');
+    }
+    function openBookingModal(roomId) {
+      const r = (state.rooms || []).find(x => x.id === roomId);
+      if (!r || r.status !== 'Available') return;
+      document.getElementById('bookingRoomId').value = r.id;
+      document.getElementById('bookingModalRoomName').textContent = r.name;
+      document.getElementById('bookingModalMeta').textContent = `${r.location} · Kapasitas ${r.capacity} orang · ${(r.facilities || []).join(', ')}`;
+      document.getElementById('bookingDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('bookingError').classList.add('hidden');
+      const m = document.getElementById('bookingModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeBookingModal() {
+      const m = document.getElementById('bookingModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function submitRoomBooking(e) {
+      e.preventDefault();
+      const roomId = Number(document.getElementById('bookingRoomId').value);
+      const r = (state.rooms || []).find(x => x.id === roomId);
+      if (!r) return;
+      const date = document.getElementById('bookingDate').value;
+      const startTime = document.getElementById('bookingStart').value;
+      const endTime = document.getElementById('bookingEnd').value;
+      const title = document.getElementById('bookingTitle').value.trim();
+      const organizer = document.getElementById('bookingOrganizer').value.trim();
+      const errEl = document.getElementById('bookingError');
+
+      if (startTime >= endTime) {
+        errEl.textContent = 'Jam selesai harus lebih besar dari jam mulai.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const conflict = (state.reservations || []).find(b =>
+        b.roomId === roomId && b.date === date && startTime < b.endTime && endTime > b.startTime
+      );
+      if (conflict) {
+        errEl.textContent = `Jadwal bentrok dengan "${conflict.title}" (${conflict.startTime}–${conflict.endTime}). Pilih waktu lain.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!state.reservations) state.reservations = [];
+      state.reservations.unshift({
+        id: Date.now(), roomId, roomName: r.name, date, startTime, endTime, title, organizer
+      });
+      closeBookingModal();
+      document.getElementById('bookingForm').reset();
+      saveState(`Booked room "${r.name}" on ${date} (${startTime}–${endTime}) by ${organizer}`);
+      showToast(`Reservasi "${r.name}" berhasil dikonfirmasi!`);
+    }
+    function cancelReservation(id, isAdmin = false) {
+      const b = (state.reservations || []).find(x => x.id === id);
+      state.reservations = (state.reservations || []).filter(x => x.id !== id);
+      saveState(`${isAdmin ? 'Admin cancelled' : 'User cancelled'} booking: ${b ? `${b.roomName} (${b.date} ${b.startTime})` : id}`);
+      showToast('Reservasi berhasil dibatalkan.');
+    }
+
+    // ==================== GOOGLE SSO & ATTENDANCE ====================
+    function updateSsoHeader() {
+      const lbl = document.getElementById('ssoHeaderLabel');
+      if (!lbl) return;
+      lbl.textContent = state.currentUser ? state.currentUser.name.split(' ')[0] + ' (SSO)' : 'Sign in Google SSO';
+    }
+    function openSsoModal() {
+      const list = document.getElementById('ssoAccountList');
+      list.innerHTML = state.users.map(u => `
+        <button onclick="loginWithSso(${u.id})" class="w-full flex items-center justify-between p-3 rounded-xl border ${state.currentUser && state.currentUser.email === u.email ? 'border-[#129A47] bg-[#E8F7EE]' : 'border-[#CBEED8] bg-[#F4FAF6] hover:bg-[#E8F7EE]'} transition text-left">
+          <div>
+            <div class="text-xs font-extrabold text-slate-900">${u.name}</div>
+            <div class="text-[11px] text-slate-500">${u.email} · ${u.dept}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-white border border-[#CBEED8] text-[10px] font-bold text-[#055C2B]">${state.currentUser && state.currentUser.email === u.email ? 'Active' : u.role}</span>
+        </button>
+      `).join('');
+      document.getElementById('ssoLogoutWrap').classList.toggle('hidden', !state.currentUser);
+      const m = document.getElementById('ssoModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeSsoModal() {
+      const m = document.getElementById('ssoModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function loginWithSso(userId) {
+      const u = state.users.find(x => x.id === userId);
+      if (!u) return;
+      state.currentUser = { id: u.id, name: u.name, email: u.email, dept: u.dept, role: u.role };
+      updateSsoHeader();
+      closeSsoModal();
+      saveState(`Google SSO login: ${u.email}`);
+      showToast(`Berhasil login sebagai ${u.name} (${u.email})`);
+    }
+    function logoutSso() {
+      const old = state.currentUser ? state.currentUser.email : '';
+      state.currentUser = null;
+      updateSsoHeader();
+      closeSsoModal();
+      saveState(`Google SSO logout: ${old}`);
+      showToast('Berhasil logout dari Google SSO.');
+    }
+    function clockInUser() {
+      if (!state.currentUser) return openSsoModal();
+      const now = new Date();
+      const today = now.toISOString().slice(0, 10);
+      const timeStr = now.toTimeString().slice(0, 5);
+      const existing = (state.attendance || []).find(a => a.email === state.currentUser.email && a.date === today);
+      if (existing) return showToast('Anda sudah melakukan Clock In hari ini.');
+      const modeEl = document.getElementById('attendanceModeSelect');
+      const mode = modeEl ? modeEl.value : 'WFO · Jakarta HQ';
+      if (!state.attendance) state.attendance = [];
+      state.attendance.unshift({
+        id: Date.now(),
+        email: state.currentUser.email,
+        name: state.currentUser.name,
+        dept: state.currentUser.dept,
+        date: today,
+        clockIn: timeStr,
+        clockOut: null,
+        mode,
+        status: 'Clocked In'
+      });
+      saveState(`Attendance Clock In: ${state.currentUser.name} (${timeStr}, ${mode})`);
+      showToast(`Clock In berhasil pukul ${timeStr} (${mode})`);
+    }
+    function clockOutUser() {
+      if (!state.currentUser) return openSsoModal();
+      const now = new Date();
+      const today = now.toISOString().slice(0, 10);
+      const timeStr = now.toTimeString().slice(0, 5);
+      const rec = (state.attendance || []).find(a => a.email === state.currentUser.email && a.date === today);
+      if (!rec) return showToast('Anda belum melakukan Clock In hari ini.');
+      if (rec.clockOut) return showToast('Anda sudah melakukan Clock Out hari ini.');
+      rec.clockOut = timeStr;
+      rec.status = 'Clocked Out';
+      saveState(`Attendance Clock Out: ${state.currentUser.name} (${timeStr})`);
+      showToast(`Clock Out berhasil pukul ${timeStr}. Terima kasih!`);
+    }
+    function renderAttendancePage(c) {
+      const today = new Date().toISOString().slice(0, 10);
+      const user = state.currentUser;
+      const myToday = user ? (state.attendance || []).find(a => a.email === user.email && a.date === today) : null;
+      const logs = state.attendance || [];
+      c.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h1 class="text-2xl font-extrabold text-[#055C2B]">Absensi Pegawai (Google SSO)</h1>
+            <p class="text-xs text-slate-500">Catat kehadiran harian (Clock In / Clock Out) terverifikasi akun <code>@ultravoucher.co.id</code>.</p>
+          </div>
+          <button onclick="openSsoModal()" class="px-4 py-2 rounded-xl bg-white border border-[#CBEED8] hover:bg-[#E8F7EE] text-[#055C2B] text-xs font-bold self-start sm:self-auto">
+            ${user ? `Akun: ${user.email}` : 'Sign in with Google SSO'}
+          </button>
+        </div>
+
+        <div class="uv-card rounded-2xl p-6">
+          ${!user ? `
+            <div class="text-center py-6 space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#E8F7EE] text-[#055C2B] flex items-center justify-center mx-auto font-extrabold text-lg">G</div>
+              <h2 class="font-extrabold text-base text-slate-900">Login dengan Google Workspace SSO</h2>
+              <p class="text-xs text-slate-500 max-w-md mx-auto">Untuk menjaga akurasi dan keamanan data kehadiran, silakan masuk menggunakan akun Google perusahaan Anda terlebih dahulu.</p>
+              <button onclick="openSsoModal()" class="uv-gradient text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-sm">Pilih Akun Google SSO</button>
+            </div>
+          ` : `
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#E8F7EE] text-[#055C2B] text-[10px] font-bold uppercase">Terverifikasi Google SSO</span>
+                <h2 class="font-extrabold text-lg text-slate-900 mt-1.5">${user.name} <span class="text-xs font-medium text-slate-500">(${user.dept})</span></h2>
+                <p class="text-xs text-slate-500 mt-0.5">${user.email} · Tanggal: <b>${today}</b></p>
+                ${myToday ? `<p class="text-xs font-bold text-[#129A47] mt-2">Status hari ini: ${myToday.status} · Clock In ${myToday.clockIn}${myToday.clockOut ? ' · Clock Out ' + myToday.clockOut : ''} (${myToday.mode})</p>` : `<p class="text-xs text-amber-700 font-semibold mt-2">Anda belum melakukan Clock In hari ini.</p>`}
+              </div>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <select id="attendanceModeSelect" class="text-xs px-3 py-2.5 rounded-xl bg-[#F4FAF6] border border-[#CBEED8] font-semibold text-[#055C2B]" ${myToday ? 'disabled' : ''}>
+                  <option value="WFO · Jakarta HQ">WFO · Jakarta HQ</option>
+                  <option value="WFH">WFH (Work From Home)</option>
+                  <option value="Remote / Dinas">Remote / Dinas</option>
+                </select>
+                <button onclick="clockInUser()" ${myToday ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-xs font-bold transition ${!myToday ? 'uv-gradient text-white shadow-sm hover:opacity-95' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">Clock In</button>
+                <button onclick="clockOutUser()" ${(!myToday || myToday.clockOut) ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-xs font-bold border transition ${(myToday && !myToday.clockOut) ? 'border-[#D9A01E] bg-[#FEF7E6] text-[#8A6206] hover:bg-amber-100' : 'border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed'}">Clock Out</button>
+              </div>
+            </div>
+          `}
+        </div>
+
+        <div class="uv-card rounded-2xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#CBEED8] flex items-center justify-between">
+            <h2 class="font-extrabold text-sm text-[#055C2B]">Riwayat Kehadiran Hari Ini & Terbaru</h2>
+            <span class="px-2.5 py-1 rounded-full bg-[#E8F7EE] text-[#055C2B] text-[10px] font-bold">${logs.length} Record</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#F4FAF6] text-[#055C2B] uppercase font-bold border-b border-[#CBEED8]">
+                <tr><th class="p-3.5">Pegawai</th><th class="p-3.5">Departemen</th><th class="p-3.5">Tanggal</th><th class="p-3.5">Clock In</th><th class="p-3.5">Clock Out</th><th class="p-3.5">Mode</th><th class="p-3.5">Status</th></tr>
+              </thead>
+              <tbody class="divide-y divide-[#CBEED8]/70">
+                ${logs.map(a => `
+                  <tr>
+                    <td class="p-3.5"><div class="font-bold text-slate-900">${a.name}</div><div class="text-[10px] text-slate-400">${a.email}</div></td>
+                    <td class="p-3.5 text-slate-600">${a.dept}</td>
+                    <td class="p-3.5 text-slate-600">${a.date}</td>
+                    <td class="p-3.5 font-bold text-[#055C2B]">${a.clockIn}</td>
+                    <td class="p-3.5 font-semibold text-slate-700">${a.clockOut || '—'}</td>
+                    <td class="p-3.5 text-slate-600">${a.mode}</td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${a.status === 'Clocked In' ? 'bg-[#E8F7EE] text-[#055C2B]' : 'bg-[#FEF7E6] text-[#D9A01E]'}">${a.status}</span></td>
+                  </tr>
+                `).join('') || `<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada log absensi.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openArticleModal(id) {
+      const n = (state.news || []).find(x => x.id === id);
+      if (!n) return;
+      document.getElementById('modalCategory').textContent = n.category || 'News';
+      document.getElementById('modalTitle').textContent = n.title;
+      document.getElementById('modalMeta').textContent = `Oleh ${n.author || 'Ultra Voucher'} · ${n.date || ''}${n.readTime ? ' · ' + n.readTime : ''}`;
+      document.getElementById('modalBody').innerHTML = `
+        ${n.image ? `<img src="${n.image}" alt="${n.title}" class="w-full max-h-64 object-cover rounded-xl border border-[#CBEED8] mb-3" />` : ''}
+        <p class="font-semibold text-slate-800">${n.summary || ''}</p>
+        <p>${n.content || n.summary || ''}</p>
+        ${renderAttachmentsHTML(n.attachments)}
+      `;
+      const m = document.getElementById('readerModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function openNewsletterModal(id) {
+      const nl = state.newsletters.find(x => x.id === id);
+      if (!nl) return;
+      document.getElementById('modalCategory').textContent = 'Newsletter';
+      document.getElementById('modalTitle').textContent = nl.title;
+      document.getElementById('modalMeta').textContent = `Edisi: ${nl.date}`;
+      document.getElementById('modalBody').innerHTML = `<p>${nl.summary}</p><p>${nl.body}</p>`;
+      const m = document.getElementById('readerModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeReaderModal() {
+      const m = document.getElementById('readerModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2800);
+    }
+
+    // Boot
+    applySidePanelState();
+    updateBadges();
+    updateSsoHeader();
+    navigate('home');
+  </script>
+</body>
+</html>
